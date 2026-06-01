@@ -9,4 +9,3 @@ section .text
     dd -(0x1BADB002 + 0x00000003) ; Checksum
 
 %endif
- 
