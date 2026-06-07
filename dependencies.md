@@ -12,3 +12,5 @@ cppcheck
 
 grub-pc-bin
 grub-mkrescue
+
+zig
