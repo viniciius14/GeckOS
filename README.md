@@ -20,3 +20,6 @@ Each of these supported images corresponds to a different filesystem and a speci
 # Documentation
 
 All the in depth documentation for this project can be found in the [docs](/docs/) folder.
+
+# TODO
+C files need a define section aswell

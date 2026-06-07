@@ -28,8 +28,10 @@
 #define VA_START(_arg, _stack) __builtin_va_start(_arg, _stack)
 #define VA_END(_arg)           __builtin_va_end(_arg)
 
-#define STRINGIFY(_x)          (#_x)
-#define CONCAT(_x, _y)         (_x##_y)
+#define STR(_x)                XSTR(#_x)
+#define XSTR(x)                #x
+
+#define CONCAT(_x, _y)         _x _y
 
 #define STATIC_ASSERT(_cond)                                                                       \
     _Static_assert(_cond, #_cond " failed at line " TOSTRING(__LINE__) " of file " __FILE__)
@@ -71,7 +73,7 @@
 #define MIN_FLOAT32          (1.175494351e-38f)
 #define MIN_FLOAT64          (2.2250738585072014e-308f)
 
-#define KB(_n)               ((_n) * 1024)
+#define KB(_n)               ((_n)*1024)
 #define MB(_n)               (KB(_n) * 1024)
 #define BITS_IN_BYTE         (8)
 

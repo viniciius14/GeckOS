@@ -18,4 +18,4 @@ $(OBJ_DIR)/%.o: %.c
 
 $(OBJ_DIR)/%.o: %.S
 	@echo "Compiling $(notdir $@)..."
-	@$(ASM) $(ASM_FLAGS) $(ASM_FORMAT) $(DEFINES) $< -o $(OBJ_DIR)/$(basename $(notdir $@)).o
+	@$(ASM) $(ASM_FLAGS) $(DEFINES) $< -o $(OBJ_DIR)/$(basename $(notdir $@)).o

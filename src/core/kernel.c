@@ -2,12 +2,15 @@
 
 #include "kernel.h"
 
-/* ---------- Function Prototypes ---------- */
 #ifdef GRUB
-void KernelMain(Uint magic, MultiBootInfo *mbi);
+#define KERNEL_ARGS Uint magic, MultiBootInfo *mbi
 #else
-void KernelMain(void);
+#define KERNEL_ARGS void
 #endif
+
+/* ---------- Function Prototypes ---------- */
+
+void KernelMain(KERNEL_ARGS);
 
 /* ----------- Global Variables ------------ */
 
@@ -15,13 +18,9 @@ void KernelMain(void);
 
 /* -------- Function Implementations ------- */
 
-#ifdef GRUB
-NORETURN void KernelMain(Uint magic, MultiBootInfo *mbi) {
-#else
-NORETURN void KernelMain(void) {
-#endif
+NORETURN void KernelMain(KERNEL_ARGS) {
     CLI();
-    PrintString("Hello from GeckOS!\n");
+    PrintString("Hello from " KERNEL_NAME "!\n");
 
     InitGdt();
     InitIdt();

@@ -12,7 +12,7 @@ export BOOTLOADER  ?=GRUB
 # For FAT12 max size is 11
 export KERNEL_NAME ?=GeckOS
 
-export DEFINES = -D$(FILE_SYSTEM) -D$(ARCH_BITS) -D$(BOOTLOADER) -D$(KERNEL_NAME)
+export DEFINES = -D$(FILE_SYSTEM) -D$(ARCH_BITS) -D$(BOOTLOADER) -DKERNEL_NAME=\"$(KERNEL_NAME)\"
 
 # Dubious design choice, however, if we ensure that there are no files with the same name we can do this
 export INCLUDE_DIRS = $(foreach dir, $(shell find $(SRC_DIR) -type d), -I$(dir))
@@ -25,17 +25,15 @@ else ifeq ($(BOOTLOADER), GBL)
 endif
 
 ifeq ($(ARCH_BITS), BITS32)
-    export ASM_FORMAT := $(ASM_FORMAT32)
-    export CC         := $(CC32)
-    export CC_FORMAT  := $(CC_FLAGS32)
-    export LD         := $(LD32)
-    export EMULATOR   := $(EMULATOR32)
+    export ASM_FLAGS  += $(ASM_FLAGS32)
+    export CC_FLAGS   += $(CC_FLAGS32)
+    export LD_FLAGS   += $(LD_FLAGS32)
+    export QEMU   	  := $(QEMU32)
 else
-    export ASM_FORMAT := $(ASM_FORMAT64)
-    export CC         := $(CC64)
-    export CC_FORMAT  := $(CC_FLAGS64)
-    export LD         := $(LD64)
-    export EMULATOR   := $(EMULATOR64)
+    export ASM_FLAGS  += $(ASM_FLAGS64)
+    export CC_FLAGS   += $(CC_FLAGS64)
+    export LD_FLAGS   += $(LD_FLAGS)
+    export QEMU       := $(QEMU64)
 endif
 
 SOURCE_FILES = $(shell find $(SRC_DIR) -name '*.c' -o -name '*.h')
@@ -81,15 +79,15 @@ clean:
 ############################## End of user targets ##############################
 
 runGrub:
-	$(EMULATOR) -cdrom $(TARGET) $(EMUL_FLAGS)
+	$(QEMU) -cdrom $(TARGET) $(QEMU_FLAGS)
 
 runGBL:
 ifeq ($(FS), FAT12)
-	$(EMULATOR) -drive file=$(TARGET),format=raw,index=0,if=floppy $(EMUL_FLAGS)
+	$(QEMU) -drive file=$(TARGET),format=raw,index=0,if=floppy $(QEMU_FLAGS)
 else ifeq ($(FS), FAT16)
-	$(EMULATOR) -drive file=$(TARGET),format=raw,index=0,if=ide $(EMUL_FLAGS)
+	$(QEMU) -drive file=$(TARGET),format=raw,index=0,if=ide $(QEMU_FLAGS)
 else ifeq ($(FS), FAT32)
-	$(EMULATOR) -drive file=$(TARGET),format=raw,index=0,if=ide $(EMUL_FLAGS)
+	$(QEMU) -drive file=$(TARGET),format=raw,index=0,if=ide $(QEMU_FLAGS)
 endif
 
 bootloader:
