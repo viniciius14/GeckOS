@@ -1,10 +1,10 @@
 include $(CONFIG_PATH)
 
-ASM_SRCS := $(shell find . -name "*.S" -type f)
+ASM_SRCS := $(shell find . -maxdepth 1 -name "*.S" -type f)
 ASM_OBJS := $(patsubst %.S, $(OBJ_DIR)/%.o, $(ASM_SRCS))
 
-C_SRCS   := $(shell find . -name "*.c" -type f)
-C_OBJS   := $(patsubst %.c, $(OBJ_DIR)/%.o, $(C_SRCS))
+C_SRCS := $(shell find . -maxdepth 1 -name "*.c" -type f)
+C_OBJS := $(patsubst %.c, $(OBJ_DIR)/%.o, $(C_SRCS))
 
 .PHONY: all
 
@@ -18,4 +18,4 @@ $(OBJ_DIR)/%.o: %.c
 
 $(OBJ_DIR)/%.o: %.S
 	@echo "Compiling $(notdir $@)..."
-	@$(ASM) $(ASM_FORMAT) $(DEFINES) $< -o $(OBJ_DIR)/$(basename $(notdir $@)).o
+	@$(ASM) $(ASM_FLAGS)  $(ASM_FORMAT) $(DEFINES) $< -o $(OBJ_DIR)/$(basename $(notdir $@)).o

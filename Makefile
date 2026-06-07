@@ -3,16 +3,17 @@ export PROJECT:=$(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 include $(PROJECT)/misc/config.mk
 
 # User inputs
-export FILE_SYSTEM ?=FAT12 # Only applicable for GBL
+# Supported file systems: FAT12 FAT16 FAT32
+export FILE_SYSTEM ?=FAT12
+# Supported architecture bits: BITS32 BITS64
 export ARCH_BITS   ?=BITS32
+# Supported bootloaders: GRUB # @TODO GBL LIMINE
 export BOOTLOADER  ?=GRUB
+# For FAT12 max size is 11
+export KERNEL_NAME ?=GeckOS
 
-# Input options
-SUPPORTED_FILE_SYSTEMS := FAT12 FAT16 FAT32
-SUPPORTED_TARGET_BITS  := BITS32 BITS64
-SUPPORTED_BOOTLOADERS  := GRUB # GBL LIMINE
+export DEFINES = -D$(FILE_SYSTEM) -D$(ARCH_BITS) -D$(BOOTLOADER) -D$(KERNEL_NAME)
 
-export DEFINES = -D$(FILE_SYSTEM) -D$(ARCH_BITS) -D$(BOOTLOADER)
 # Dubious design choice, however, if we ensure that there are no files with the same name we can do this
 export INCLUDE_DIRS = $(foreach dir, $(shell find $(SRC_DIR) -type d), -I$(dir))
 
@@ -24,21 +25,20 @@ else ifeq ($(BOOTLOADER), GBL)
 endif
 
 ifeq ($(ARCH_BITS), BITS32)
-export ASM_FORMAT :=$(ASM_FORMAT32)
-export CC         :=$(CC32)
-export CC_FORMAT  :=$(CC_FORMAT32)
-export LD_FORMAT  :=$(LD_FORMAT32)
-export EMULATOR   :=$(EMULATOR32)
+    export ASM_FORMAT := $(ASM_FORMAT32)
+    export CC         := $(CC32)
+    export CC_FORMAT  := $(CC_FLAGS32)
+    export LD         := $(LD32)
+    export EMULATOR   := $(EMULATOR32)
 else
-export ASM_FORMAT :=$(ASM_FORMAT64)
-export CC         :=$(CC64)
-export CC_FORMAT  :=$(CC_FORMAT64)
-export LD_FORMAT  :=$(LD_FORMAT64)
-export EMULATOR   :=$(EMULATOR64)
+    export ASM_FORMAT := $(ASM_FORMAT64)
+    export CC         := $(CC64)
+    export CC_FORMAT  := $(CC_FLAGS64)
+    export LD         := $(LD64)
+    export EMULATOR   := $(EMULATOR64)
 endif
 
-# @TODO change src for a $(SRC_DIR)
-SOURCE_FILES = $(shell find src -name '*.c' -o -name '*.h')
+SOURCE_FILES = $(shell find $(SRC_DIR) -name '*.c' -o -name '*.h')
 
 .PHONY: GeckOS run format lint analyze clean
 
@@ -92,19 +92,16 @@ else ifeq ($(FS), FAT32)
 	$(EMULATOR) -drive file=$(TARGET),format=raw,index=0,if=ide $(EMUL_FLAGS)
 endif
 
-
 bootloader:
 ifeq ($(BOOTLOADER), GBL)
-	(make -C $(BOOT_DIR)/GBL/ FS=$(FS) BITS=$(ARCH_BITS) OUTPUT_DIR=$(BUILD_DIR))
+	@$(MAKE) -C $(BOOT_DIR)/GBL/ FS=$(FS) BITS=$(ARCH_BITS) OUTPUT_DIR=$(BUILD_DIR)
 endif
-
 
 kernel:
 	@echo "\n--- GeckOS Kernel ---\n"
-	$(MAKE) -C $(SRC_DIR)
-# Link the object files
+	@$(MAKE) -C $(SRC_DIR)
 	@echo "Linking $$(cd $(OBJ_DIR) && echo *.o)"
-	@$(LD) $(LD_FORMAT) -T $(SRC_DIR)/linker.ld $(OBJ_DIR)/*.o -o $(BUILD_DIR)/kernel
+	@$(LD) $(LD_FLAGS) -T $(SRC_DIR)/linker.ld $(OBJ_DIR)/*.o -o $(BUILD_DIR)/kernel
 
 dirs:
 	@mkdir -p $(BIN_DIR)
