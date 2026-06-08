@@ -2,6 +2,8 @@
 
 #include "kernel.h"
 
+/* ---------------- Defines ---------------- */
+
 #ifdef GRUB
 #define KERNEL_ARGS Uint magic, MultiBootInfo *mbi
 #else

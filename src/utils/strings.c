@@ -2,7 +2,13 @@
 
 #include "strings.h"
 
+/* ---------------- Defines ---------------- */
+
+/* None */
+
 /* ---------- Function Prototypes ---------- */
+
+/* None */
 
 /* ----------- Global Variables ------------ */
 

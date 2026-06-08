@@ -2,6 +2,10 @@
 
 #include "pic.h"
 
+/* ---------------- Defines ---------------- */
+
+/* None */
+
 /* ---------- Function Prototypes ---------- */
 
 /* None */

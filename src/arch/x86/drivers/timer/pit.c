@@ -2,6 +2,10 @@
 
 #include "pit.h"
 
+/* ---------------- Defines ---------------- */
+
+/* None */
+
 /* ---------- Function Prototypes ---------- */
 
 static void PitIntHandler(CpuState *cpuState);

@@ -2,6 +2,10 @@
 
 #include "gdt.h"
 
+/* ---------------- Defines ---------------- */
+
+/* None */
+
 /* ---------- Function Prototypes ---------- */
 
 extern void SetGdt(Ushort size, Uint base);

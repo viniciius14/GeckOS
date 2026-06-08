@@ -2,6 +2,10 @@
 
 #include "io.h"
 
+/* ---------------- Defines ---------------- */
+
+/* None */
+
 /* ---------- Function Prototypes ---------- */
 
 /* None */

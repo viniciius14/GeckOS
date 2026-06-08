@@ -2,6 +2,10 @@
 
 #include "idt.h"
 
+/* ---------------- Defines ---------------- */
+
+/* None */
+
 /* ---------- Function Prototypes ---------- */
 
 /* None */

@@ -2,6 +2,10 @@
 
 #include "keyboard.h"
 
+/* ---------------- Defines ---------------- */
+
+/* None */
+
 /* ---------- Function Prototypes ---------- */
 
 /* None */

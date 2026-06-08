@@ -2,6 +2,10 @@
 
 #include "memory.h"
 
+/* ---------------- Defines ---------------- */
+
+/* None */
+
 /* ---------- Function Prototypes ---------- */
 
 static void MMapSet(Int bit);

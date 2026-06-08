@@ -2,6 +2,10 @@
 
 #include "{{name}}.h"
 
+/* ---------------- Defines ---------------- */
+
+/* None */
+
 /* ---------- Function Prototypes ---------- */
 
 /* None */
